@@ -12,7 +12,7 @@ const games = [
         category: "Arcade",
         description: "Escape the maze while avoiding increasingly intelligent enemies.",
         image: "assets/thumbnails/escape-grid.png",
-        link: "games/escape-grid/",
+        link: "https://boshywashy-12.github.io/EscapeGrid/",
         featured: true,
         dateAdded: "2026-12-04"
     },
