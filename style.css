@@ -259,3 +259,47 @@ footer {
         gap: 12px;
     }
 }
+
+/* GAME CARD ACTIONS */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.play-button {
+    flex: 1;
+    text-align: center;
+    background: var(--accent);
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.play-button:hover {
+    background: var(--accent-blue);
+}
+
+.favourite-button {
+    width: 38px;
+    height: 36px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.favourite-button.selected {
+    color: #ff5685;
+    border-color: #ff5685;
+}
+
+#recent-games {
+    margin-top: 20px;
+}
