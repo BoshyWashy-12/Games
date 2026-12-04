@@ -45,7 +45,17 @@ const games = [
         link: "https://rory-25.github.io/HighwayUnleashed-Good/",
         featured: true,
         dateAdded: "2026-12-05"
-    }
+    },
+    {
+    id: "racinglive",
+    name: "RacingLive",
+    category: "Driving",
+    description: "Experience the heat and race against AI or people across 10 different maps.",
+    image: "assets/thumbnails/racinglive.png",
+    link: "https://racinglive.app/game/",
+    featured: true,
+    dateAdded: "2026-12-05"
+}
 ];
 
 let activeCategory = "All";
