@@ -25,6 +25,16 @@ const games = [
         link: "https://tuffgameshere.github.io/cardriving/",
         featured: true,
         dateAdded: "2026-12-04"
+    },    
+    {
+        id: "afterglow",
+        name: "Afterglow",
+        category: "Racing",
+        description: "Explore Nova Vale, customise cars and compete in street races.",
+        image: "assets/thumbnails/afterglow.png",
+        link: "https://afterglow.teachingtools.dev/",
+        featured: true,
+        dateAdded: "2026-12-05"
     }
 ];
 
