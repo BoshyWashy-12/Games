@@ -35,6 +35,16 @@ const games = [
         link: "https://afterglow.teachingtools.dev/",
         featured: true,
         dateAdded: "2026-12-05"
+    },      
+    {
+        id: "highway-unleashed",
+        name: "Highway Unleashed",
+        category: "Driving",
+        description: "Hit the highway and experience high-speed driving.",
+        image: "assets/thumbnails/highway-unleashed.png",
+        link: "https://rory-25.github.io/HighwayUnleashed-Good/",
+        featured: true,
+        dateAdded: "2026-12-05"
     }
 ];
 
