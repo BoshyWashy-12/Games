@@ -15,10 +15,19 @@ const games = [
         link: "games/escape-grid/",
         featured: true,
         dateAdded: "2026-12-04"
+    },
+    {
+        id: "costa-libre",
+        name: "Costa Libre",
+        category: "Driving",
+        description: "Explore open worlds, drive cars and enjoy free-roam driving.",
+        image: "assets/thumbnails/costa-libre.png",
+        link: "https://tuffgameshere.github.io/cardriving/",
+        featured: true,
+        dateAdded: "2026-12-04"
     }
 ];
 
-// Website state
 let activeCategory = "All";
 let searchQuery = "";
 
@@ -26,22 +35,16 @@ let favourites = JSON.parse(
     localStorage.getItem("gameFavourites") || "[]"
 );
 
-// ======================================
-// GAME CARD CREATION
-// ======================================
-
 function createGameCard(game) {
     const isFavourite = favourites.includes(game.id);
 
     return `
         <article class="game-card">
             <a href="${game.link}">
-                <img
-                    class="game-image"
-                    src="${game.image}"
-                    alt="${game.name}"
-                    onerror="this.style.display='none'"
-                >
+                <img class="game-image"
+                     src="${game.image}"
+                     alt="${game.name}"
+                     onerror="this.style.display='none'">
             </a>
 
             <div class="game-info">
@@ -49,15 +52,17 @@ function createGameCard(game) {
                 <p>${game.category} · ${game.description}</p>
 
                 <div class="card-actions">
-                    <a href="${game.link}" class="play-button">
+                    <a href="${game.link}"
+                       class="play-button"
+                       target="${game.id === 'costa-libre' ? '_blank' : '_self'}"
+                       rel="noopener noreferrer">
                         PLAY NOW
                     </a>
 
                     <button
                         class="favourite-button ${isFavourite ? 'selected' : ''}"
                         onclick="toggleFavourite('${game.id}')"
-                        aria-label="Toggle favourite"
-                    >
+                        aria-label="Toggle favourite">
                         ${isFavourite ? '♥' : '♡'}
                     </button>
                 </div>
@@ -65,10 +70,6 @@ function createGameCard(game) {
         </article>
     `;
 }
-
-// ======================================
-// DISPLAY GAMES
-// ======================================
 
 function displayGames() {
     const grid = document.getElementById("game-grid");
@@ -90,10 +91,6 @@ function displayGames() {
         : "<p>No games found.</p>";
 }
 
-// ======================================
-// FEATURED GAMES
-// ======================================
-
 function displayFeatured() {
     const featured = games.filter(game => game.featured);
 
@@ -102,10 +99,6 @@ function displayFeatured() {
             ? featured.map(createGameCard).join("")
             : "<p>No featured games yet.</p>";
 }
-
-// ======================================
-// FAVOURITES
-// ======================================
 
 function toggleFavourite(id) {
     if (favourites.includes(id)) {
@@ -122,11 +115,12 @@ function toggleFavourite(id) {
     displayGames();
     displayFeatured();
     displayFavourites();
+    displayRecentlyAdded();
 }
 
 function displayFavourites() {
-    const favouriteGames = games.filter(game =>
-        favourites.includes(game.id)
+    const favouriteGames = games.filter(
+        game => favourites.includes(game.id)
     );
 
     document.getElementById("favourite-games").innerHTML =
@@ -134,10 +128,6 @@ function displayFavourites() {
             ? favouriteGames.map(createGameCard).join("")
             : "<p>You haven't added any favourites yet.</p>";
 }
-
-// ======================================
-// CATEGORY FILTERS
-// ======================================
 
 function displayCategories() {
     const categories = [
@@ -148,12 +138,9 @@ function displayCategories() {
     const container = document.getElementById("categories");
 
     container.innerHTML = categories.map(category => `
-        <button
-            class="category-button ${
-                activeCategory === category ? "active" : ""
-            }"
-            onclick="selectCategory('${category}')"
-        >
+        <button class="category-button ${
+            activeCategory === category ? "active" : ""
+        }" onclick="selectCategory('${category}')">
             ${category}
         </button>
     `).join("");
@@ -161,30 +148,18 @@ function displayCategories() {
 
 function selectCategory(category) {
     activeCategory = category;
-
     displayCategories();
     displayGames();
 }
-
-// ======================================
-// SEARCH
-// ======================================
 
 document.getElementById("search").addEventListener("input", event => {
     searchQuery = event.target.value.toLowerCase().trim();
     displayGames();
 });
 
-// ======================================
-// RECENTLY ADDED
-// ======================================
-
-// The newest games are shown first.
 function displayRecentlyAdded() {
     const recentGames = [...games]
-        .sort((a, b) =>
-            new Date(b.dateAdded) - new Date(a.dateAdded)
-        )
+        .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
         .slice(0, 4);
 
     const section = document.getElementById("recent-games");
@@ -193,10 +168,6 @@ function displayRecentlyAdded() {
         section.innerHTML = recentGames.map(createGameCard).join("");
     }
 }
-
-// ======================================
-// INITIALISE WEBSITE
-// ======================================
 
 displayCategories();
 displayGames();
