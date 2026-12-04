@@ -29,7 +29,7 @@ const games = [
     {
         id: "afterglow",
         name: "Afterglow",
-        category: "Racing",
+        category: "Driving",
         description: "Explore Nova Vale, customise cars and compete in street races.",
         image: "assets/thumbnails/afterglow.png",
         link: "https://afterglow.teachingtools.dev/",
