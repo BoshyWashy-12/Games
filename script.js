@@ -7,12 +7,12 @@
 
 const games = [
     {
-        id: "maze-escape",
-        name: "Maze Escape",
+        id: "escape-grid",
+        name: "Escape Grid",
         category: "Arcade",
-        description: "Escape the maze while avoiding enemies.",
-        image: "assets/thumbnails/maze-escape.png",
-        link: "games/maze-escape/",
+        description: "Escape the maze while avoiding increasingly intelligent enemies.",
+        image: "assets/thumbnails/escape-grid.png",
+        link: "games/escape-grid/",
         featured: true,
         dateAdded: "2026-12-04"
     }
